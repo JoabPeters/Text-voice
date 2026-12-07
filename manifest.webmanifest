@@ -1,0 +1,9 @@
+{
+  "name": "TextVoice",
+  "short_name": "TextVoice",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "description": "Turn text into speech and speech into text."
+}
