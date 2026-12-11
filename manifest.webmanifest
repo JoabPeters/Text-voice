@@ -1,9 +1,22 @@
 {
-  "name": "TextVoice",
+  "id": "./",
+  "name": "TextVoice — Speak. Listen. Save.",
   "short_name": "TextVoice",
-  "start_url": "./",
+  "description": "Turn text into speech, speech into text, and keep your work in one private workspace.",
+  "start_url": "./?source=installed-app",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1020",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#080d19",
   "theme_color": "#0b1020",
-  "description": "Turn text into speech and speech into text."
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
