@@ -70,7 +70,6 @@ jobs:
           retention-days: 30
 
       - name: Publish shareable GitHub Release
-        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
