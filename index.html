@@ -13,7 +13,7 @@ button,input,select,textarea{font:inherit}button{padding:11px 15px;border:1px so
 @media(max-width:850px){.auth-shell{grid-template-columns:1fr;gap:18px;margin:30px auto}.welcome-panel{padding:10px 4px}.welcome-panel h2{font-size:clamp(38px,9vw,58px)}.auth{justify-self:stretch;max-width:none}.grid{grid-template-columns:1fr}.side{position:static;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.side h3,.side-divider{display:none}.nav{width:auto;margin:0}.side-user{flex:1;min-width:160px}.side #logout{width:auto;margin:0}.main-head{align-items:flex-start}}
 @media(max-width:560px){.wrap{padding:13px 13px 32px}.top{padding-bottom:15px}.top-tag{font-size:10px}.welcome-panel h2{letter-spacing:-1.8px}.welcome-panel>p{font-size:15px}.welcome-points{grid-template-columns:1fr 1fr}.welcome-point{padding:10px;font-size:11px}.auth{padding:19px}.feature-band{grid-template-columns:1fr;margin-bottom:25px}.feature-tile{padding:13px 15px}.controls{grid-template-columns:1fr}.panel{padding:16px}.main-head{display:block}.count-pill{font-size:10px}.side{padding:10px}.nav{font-size:12px;padding:9px}.side-user{width:100%;flex:none}.side #logout{flex:1}.action-row button{flex:1}.panel-head{align-items:flex-start}}
 </style></head><body><div class="wrap">
-<header class="top"><div class="brand"><div class="logo">◖♪</div><div><h1>TextVoice</h1><div class="muted">Your words, brought to life.</div></div></div><span class="top-tag" id="accountState">● Secure workspace</span></header>
+<header class="top"><div class="brand"><div class="logo">◖♪</div><div><h1>TextVoice</h1><div class="muted">Your words, brought to life.</div></div></div><div class="row" style="justify-content:flex-end"><button id="installApp" class="primary hidden" type="button">＋ Install app</button><span class="top-tag" id="accountState">● Secure workspace</span></div></header>
 <section id="auth" class="auth-shell"><div class="welcome-panel"><span class="eyebrow">YOUR PERSONAL SPEECH STUDIO</span><h2>Turn every word into <span class="gradient-text">something heard.</span></h2><p>Listen to your documents, turn spoken thoughts into text, and keep your work safely in one place. Simple tools. A clearer voice.</p><div class="welcome-points"><div class="welcome-point"><span class="point-icon">◖♪</span><span><b>Text to speech</b><br>Listen to long reads at your pace.</span></div><div class="welcome-point"><span class="point-icon">🎙</span><span><b>Speech to text</b><br>Capture your words as editable text.</span></div><div class="welcome-point"><span class="point-icon">☁</span><span><b>Private history</b><br>Save and revisit your work.</span></div><div class="welcome-point"><span class="point-icon">↗</span><span><b>Made for your devices</b><br>Use it on desktop or mobile.</span></div></div></div><div class="auth"><h2>Welcome back</h2><p class="auth-intro">Sign in to your TextVoice workspace, or create your free account.</p>
 <div class="field"><label>Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div>
 <div class="auth-actions"><button class="primary" id="login">Sign in</button><button id="register">Create account</button></div><div class="auth-secondary"><button id="google">Continue with Google</button><button id="reset">Forgot password?</button></div><div id="authMsg" class="msg"></div><p class="notice">Your saved history is private to your account. Sign in once and stay signed in until you choose to log out.</p><p class="auth-footnote">Free to get started · Secure sign-in powered by Firebase</p></div></section><section id="featureBand" class="feature-band"><div class="feature-tile"><b>Built for long reads</b><span>Paste up to 4,000 lines and listen in sections.</span></div><div class="feature-tile"><b>Your work stays yours</b><span>Cloud history is separated by account.</span></div><div class="feature-tile"><b>Made to keep things simple</b><span>Choose a voice, adjust pace, and get going.</span></div></section>
@@ -63,4 +63,27 @@ async function loadHistory(){const box=$('historyList');box.textContent='Loading
 async function openRecord(id,type){try{const s=await db.collection('users').doc(user.uid).collection('history').doc(id).collection('chunks').orderBy('index').get(),content=s.docs.map(d=>d.data().text||'').join('');if(type==='speech-to-text'){showView('stt');$('transcript').value=content}else{showView('tts');$('ttsText').value=content;updateCounts()}}catch(e){alert(friendly(e))}}
 async function deleteRecord(id){if(!confirm('Delete this saved item permanently?'))return;try{const ref=db.collection('users').doc(user.uid).collection('history').doc(id),s=await ref.collection('chunks').get(),batch=db.batch();s.forEach(d=>batch.delete(d.ref));batch.delete(ref);await batch.commit();loadHistory()}catch(e){alert(friendly(e))}}
 $('refreshHistory').onclick=loadHistory;updateCounts();
+
+/* Installable app support */
+let deferredInstallPrompt=null;
+const installButton=$('installApp');
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  deferredInstallPrompt=event;
+  installButton.classList.remove('hidden');
+});
+installButton.addEventListener('click',async()=>{
+  if(!deferredInstallPrompt)return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  installButton.classList.add('hidden');
+});
+window.addEventListener('appinstalled',()=>{
+  installButton.classList.add('hidden');
+  $('accountState').textContent='TextVoice app installed';
+});
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('App offline support could not be enabled:',error)));
+}
 </script></body></html>
