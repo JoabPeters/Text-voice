@@ -20,20 +20,21 @@ button,input,select,textarea{font:inherit}button{padding:11px 15px;border:1px so
 <section id="workspace" class="hidden"><div class="grid"><aside class="side"><h3>Workspace</h3><button class="nav active" data-view="tts">🔊 Text to Speech</button><button class="nav" data-view="stt">🎙 Speech to Text</button><button class="nav" data-view="history">◷ My History</button><div class="side-divider"></div><div id="userEmail" class="side-user"></div><button id="logout">Sign out</button></aside><main>
 <div class="main-head"><div class="hero"><div class="main-kicker">YOUR WORKSPACE</div><h2 id="heading">Give your text a voice.</h2><p id="subheading">Paste up to 4,000 lines and listen.</p></div><span class="top-tag">✦ Free-first workspace</span></div>
 <section id="tts" class="panel"><div class="panel-head"><div><b>Text to Speech</b><div class="panel-sub">Paste or type your text, choose a voice, and press play.</div></div><span class="count-pill"><b id="lineCount">0</b> / 4,000 lines · <b id="charCount">0</b> chars</span></div><div class="field"><label>Document title</label><input id="ttsTitle" placeholder="My reading"></div><textarea id="ttsText" placeholder="Paste your text here…"></textarea>
-<div class="controls"><div class="control"><label>Voice</label><select id="voice"></select></div><div class="control"><label>Speed <span id="rateLabel">1.0×</span></label><input id="rate" type="range" min=".65" max="1.5" step=".05" value="1"></div><div class="control"><label>Pitch <span id="pitchLabel">1.0</span></label><input id="pitch" type="range" min=".7" max="1.3" step=".05" value="1"></div></div>
-<div class="row" style="justify-content:flex-start"><button class="primary" id="read">▶ Read aloud</button><button id="pause" disabled>Ⅱ Pause</button><button id="resume" disabled>▶ Resume</button><button id="stop" disabled>■ Stop</button><button id="saveTts">☁ Save to history</button></div><div class="progress"><div class="fill" id="ttsFill"></div></div><div id="ttsStatus" class="status">Ready.</div><div class="notice">Read Aloud uses your device voice. For a downloadable neural voice recording, use Audio Studio below. The first use downloads a speech model; generation runs on this device.</div>
 <div class="panel" id="audioStudio" style="margin-top:16px;background:#101a2b">
- <div class="panel-head"><div><b>🎧 Audio Studio</b><div class="panel-sub">Generate a natural voice recording and save it as WAV.</div></div><span class="count-pill">On-device · No API key</span></div>
+ <div class="panel-head"><div><b>🎧 Audio Studio</b><div class="panel-sub">Create a downloadable voice recording from the text above.</div></div><span class="count-pill">On-device · No API key</span></div>
  <div class="controls">
   <div class="control"><label>Neural voice</label><select id="audioVoice"><option value="af_bella">Bella · US female</option><option value="af_nicole">Nicole · US female</option><option value="af_sarah">Sarah · US female</option><option value="am_adam">Adam · US male</option><option value="am_michael">Michael · US male</option><option value="bf_emma">Emma · UK female</option><option value="bf_isabella">Isabella · UK female</option><option value="bm_george">George · UK male</option><option value="bm_lewis">Lewis · UK male</option></select></div>
   <div class="control"><label>Speaking speed <span id="audioSpeedLabel">1.0×</span></label><input id="audioSpeed" type="range" min=".75" max="1.25" step=".05" value="1"></div>
  </div>
- <div class="row" style="justify-content:flex-start"><button class="primary" id="generateAudio">✨ Generate audio</button><button id="cancelAudio" disabled>Cancel</button></div>
+ <div class="row" style="justify-content:flex-start"><button class="primary" id="generateAudio">⬇ Generate & Download Audio (WAV)</button><button id="cancelAudio" disabled>Cancel</button></div>
  <div class="progress"><div class="fill" id="audioFill"></div></div>
- <div class="status" id="audioStatus">Ready. Enter text above, then generate.</div>
+ <div class="status" id="audioStatus">Ready. Paste text above, then tap “Generate & Download Audio (WAV)”.</div>
  <audio id="audioPreview" controls class="hidden" style="width:100%;margin-top:12px"></audio>
  <div class="row" id="audioDownloads" style="justify-content:flex-start;margin-top:12px"></div>
  <div class="notice">The first generation downloads and caches the neural voice model (internet required). It can take time and memory, especially on phones with limited RAM. This creates WAV audio, not MP3. English voices only in this version.</div>
+<div class="controls"><div class="control"><label>Voice</label><select id="voice"></select></div><div class="control"><label>Speed <span id="rateLabel">1.0×</span></label><input id="rate" type="range" min=".65" max="1.5" step=".05" value="1"></div><div class="control"><label>Pitch <span id="pitchLabel">1.0</span></label><input id="pitch" type="range" min=".7" max="1.3" step=".05" value="1"></div></div>
+<div class="row" style="justify-content:flex-start"><button class="primary" id="read">▶ Read aloud</button><button id="pause" disabled>Ⅱ Pause</button><button id="resume" disabled>▶ Resume</button><button id="stop" disabled>■ Stop</button><button id="saveTts">☁ Save to history</button></div><div class="progress"><div class="fill" id="ttsFill"></div></div><div id="ttsStatus" class="status">Ready.</div><div class="notice">Read Aloud uses your device voice. For a downloadable neural voice recording, use Audio Studio below. The first use downloads a speech model; generation runs on this device.</div>
+
 </div></section>
 <section id="stt" class="panel hidden"><div class="panel-head"><div><b>Speech to Text</b><div class="panel-sub">Speak naturally. Your transcript appears below for editing.</div></div><span id="speechSupport" class="count-pill"></span></div><div class="field"><label>Transcript title</label><input id="sttTitle" placeholder="My transcript"></div><div class="field"><label>Recognition language</label><select id="sttLanguage"><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="en-NG">English (Nigeria)</option><option value="ha-NG">Hausa</option><option value="yo-NG">Yoruba</option><option value="ig-NG">Igbo</option><option value="fr-FR">French</option></select></div><div class="row" style="justify-content:flex-start"><button class="primary" id="startRec">● Start recording</button><button id="stopRec" disabled>■ Stop</button><button id="clearTranscript">Clear</button><button id="saveTranscript">☁ Save transcript</button></div><div id="sttStatus" class="status">Allow microphone access when prompted.</div><textarea id="transcript" placeholder="Recognized speech appears here. You can edit it…"></textarea><div class="row" style="justify-content:flex-start;margin-top:9px"><button id="copyTranscript">Copy text</button><button id="downloadTranscript">Download .txt</button></div><div class="notice">Live speech recognition depends on browser support and language. Some browsers process recognition online. Uploading recorded audio for transcription is not included yet.</div></section>
 <section id="history" class="panel hidden"><div class="panel-head"><div><b>My saved history</b><div class="panel-sub">Your saved documents and transcripts, all in one place.</div></div><button id="refreshHistory">↻ Refresh</button></div><div id="historyList" class="muted">Loading…</div></section>
@@ -88,13 +89,30 @@ $('generateAudio').onclick=async()=>{
    audioStatus('Generating audio section '+(i+1)+' of '+parts.length+'…');
    const messages=await engine.synthesize({input:parts[i]});
    if(!Array.isArray(messages)||!messages.length)throw new Error('The speech engine returned no audio. Please try a shorter passage.');
-   const binary=messages.filter(m=>m instanceof ArrayBuffer || ArrayBuffer.isView(m));
-   const payload=messages.map(m=>m instanceof ArrayBuffer?m:ArrayBuffer.isView(m)?m.buffer.slice(m.byteOffset,m.byteOffset+m.byteLength):m&&m.data instanceof ArrayBuffer?m.data:null).filter(Boolean);
-   if(!payload.length)throw new Error('Audio data was not returned by the speech engine. Please retry or use a supported browser.');
-   files.push(...payload);$('audioFill').style.width=((i+1)/parts.length*100)+'%';
+   const buffers=messages.filter(m=>m&&m.type==='audio'&&m.data&&m.data.audio&&typeof m.data.audio.getChannelData==='function').map(m=>m.data.audio);
+   if(!buffers.length)throw new Error('The speech engine did not return playable audio. Please retry in a supported browser.');
+   files.push(...buffers);$('audioFill').style.width=((i+1)/parts.length*100)+'%';
   }
   if(!audioJob)throw new Error('Generation cancelled.');
-  const blob=new Blob(files,{type:'audio/wav'});
+  // Join HeadTTS AudioBuffer samples into one valid WAV file.
+  const sampleRate=files[0].sampleRate, channelCount=1;
+  if(files.some(b=>b.sampleRate!==sampleRate))throw new Error('Audio sections used different sample rates.');
+  const totalFrames=files.reduce((n,b)=>n+b.length,0), pcm=new Int16Array(totalFrames);
+  let offset=0;
+  for(const buffer of files){
+   const channel=buffer.getChannelData(0);
+   for(let i=0;i<channel.length;i++){
+    const sample=Math.max(-1,Math.min(1,channel[i]));
+    pcm[offset++]=sample<0?Math.round(sample*32768):Math.round(sample*32767);
+   }
+  }
+  const wavHeader=new ArrayBuffer(44), view=new DataView(wavHeader), dataBytes=pcm.length*2;
+  const writeText=(pos,str)=>{for(let i=0;i<str.length;i++)view.setUint8(pos+i,str.charCodeAt(i));};
+  writeText(0,'RIFF');view.setUint32(4,36+dataBytes,true);writeText(8,'WAVE');writeText(12,'fmt ');
+  view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,channelCount,true);
+  view.setUint32(24,sampleRate,true);view.setUint32(28,sampleRate*channelCount*2,true);
+  view.setUint16(32,2,true);view.setUint16(34,16,true);writeText(36,'data');view.setUint32(40,dataBytes,true);
+  const blob=new Blob([wavHeader,pcm],{type:'audio/wav'});
   if(!blob.size)throw new Error('The generated audio file was empty.');
   if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(blob);
   $('audioPreview').src=audioUrl;$('audioPreview').classList.remove('hidden');
